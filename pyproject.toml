@@ -1,0 +1,73 @@
+[project]
+name = "quant-trade"
+version = "0.1.0"
+description = "C++ 内核 + Python 辅助的全流程可监控量化交易系统"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "quant_trade" }]
+keywords = ["quantitative-trading", "backtest", "execution", "risk", "observability"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Financial and Insurance Industry",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+  "pydantic>=2.10",
+  "pydantic-settings>=2.7",
+  "pyyaml>=6.0",
+  "structlog>=24.4",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "ruff>=0.9",
+  "mypy>=1.14",
+]
+research = [
+  "numpy>=2.1",
+  "pandas>=2.2",
+  "polars>=1.17",
+  "pyarrow>=18.0",
+]
+obs = [
+  "opentelemetry-api>=1.29",
+  "opentelemetry-sdk>=1.29",
+  "prometheus-client>=0.21",
+]
+
+[project.scripts]
+quant-trade = "quant_trade.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["quant_trade"]
+
+[tool.hatch.build.targets.wheel.sources]
+"src/quant_trade" = "quant_trade"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["quant_trade"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

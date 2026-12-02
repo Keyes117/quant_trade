@@ -1,0 +1,32 @@
+{
+  "surveyed_at": "2026-11-20",
+  "notes": "Star counts are approximate snapshots for architecture study, not a ranking of trading quality.",
+  "systems": [
+    {"id": "freqtrade", "repo": "freqtrade/freqtrade", "stars": 57085, "role": "crypto-bot-ops"},
+    {"id": "qlib", "repo": "microsoft/qlib", "stars": 50439, "role": "ai-research-pipeline"},
+    {"id": "vnpy", "repo": "vnpy/vnpy", "stars": 46436, "role": "china-full-stack-platform"},
+    {"id": "ccxt", "repo": "ccxt/ccxt", "stars": 44100, "role": "exchange-adapter"},
+    {"id": "nautilus", "repo": "nautechsystems/nautilus_trader", "stars": 29200, "role": "production-kernel"},
+    {"id": "backtrader", "repo": "mementum/backtrader", "stars": 23763, "role": "event-backtest-teaching"},
+    {"id": "lean", "repo": "QuantConnect/Lean", "stars": 21700, "role": "institutional-event-engine"},
+    {"id": "hummingbot", "repo": "hummingbot/hummingbot", "stars": 21301, "role": "crypto-mm-connectors"},
+    {"id": "zipline", "repo": "quantopian/zipline", "stars": 20100, "role": "historical-pipeline"},
+    {"id": "quantdinger", "repo": "OpenByteInc/QuantDinger", "stars": 13880, "role": "self-hosted-os"},
+    {"id": "quantaxis", "repo": "QUANTAXIS/QUANTAXIS", "stars": 11200, "role": "china-data-account-protocol"},
+    {"id": "stocksharp", "repo": "StockSharp/StockSharp", "stars": 11134, "role": "dotnet-platform"},
+    {"id": "vectorbt", "repo": "polakowo/vectorbt", "stars": 9898, "role": "vectorized-research"},
+    {"id": "backtesting.py", "repo": "kernc/backtesting.py", "stars": 9266, "role": "lightweight-vector-backtest"},
+    {"id": "jesse", "repo": "jesse-ai/jesse", "stars": 8600, "role": "crypto-research-to-live"},
+    {"id": "rqalpha", "repo": "ricequant/rqalpha", "stars": 6889, "role": "ashare-market-rules"},
+    {"id": "wondertrader", "repo": "wondertrader/wondertrader", "stars": 6451, "role": "m1n-execution-ha"},
+    {"id": "hikyuu", "repo": "fasiondog/hikyuu", "stars": 3732, "role": "cpp-python-backtest"},
+    {"id": "pybroker", "repo": "edtechre/pybroker", "stars": 3722, "role": "ml-walkforward"},
+    {"id": "qstrader", "repo": "mhallsmoore/qstrader", "stars": 3491, "role": "layering-textbook"},
+    {"id": "pysystemtrade", "repo": "ptrade-inc/pysystemtrade", "stars": 3500, "role": "cta-risk-budget"},
+    {"id": "hftbacktest", "repo": "nkaz001/hftbacktest", "stars": 4700, "role": "queue-position-hft"},
+    {"id": "kungfu", "repo": "kungfu-origin/kungfu", "stars": null, "role": "mmap-journal-isolation"},
+    {"id": "arcticdb", "repo": "man-group/ArcticDB", "stars": null, "role": "dataframe-store-bsl"},
+    {"id": "openbb", "repo": "OpenBB-finance/OpenBB", "stars": 73300, "role": "research-data-bus"},
+    {"id": "finrl", "repo": "AI4Finance-Foundation/FinRL", "stars": 16400, "role": "rl-research-only"}
+  ]
+}

@@ -1,0 +1,27 @@
+---
+description: Python 代码风格与质量门禁
+globs: "**/*.py"
+alwaysApply: false
+---
+
+# Python
+
+- 目标版本 Python 3.12+，包路径 `src/quant_trade`。这里是控制面，不是交易内核。
+- 不要在 Python 里实现第二套时钟、总线、订单状态机或撮合器。
+- 公共函数与数据契约使用类型标注；对外配置和事件用 pydantic 模型。
+- 用 ruff 的规则集约束：不要引入未使用导入，不要裸 `except:`。
+- 日志走 `structlog`，字段化输出，不要 `print`。
+- I/O、网络、柜台回调不得在策略回调线程里直接做阻塞调用。
+- 测试放在 `tests/unit` 或 `tests/integration`，不要把测试写进 `src/`。
+
+```python
+# ❌ BAD
+def on_bar(bar):
+    price = float(bar["close"])
+    broker.buy(bar["symbol"], 1)
+
+# ✅ GOOD
+def on_bar(self, bar: Bar) -> None:
+    intent = TargetPosition(instrument=bar.instrument_id, quantity=self.qty)
+    self.submit_intent(intent)
+```

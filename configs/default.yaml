@@ -1,0 +1,27 @@
+env: dev
+mode: paper  # backtest | paper | sandbox | live
+
+runtime:
+  node_id: local-dev
+  heartbeat_interval_ms: 1000
+
+clock:
+  type: wall  # historical | wall
+
+storage:
+  parquet_root: ./data/warehouse
+  questdb_dsn: postgresql://admin:quest@localhost:8812/qdb
+  redis_url: redis://localhost:6379/0
+
+risk:
+  enabled: true
+  max_order_notional: 100000
+  max_gross_exposure: 500000
+  max_daily_loss: 10000
+  max_order_rate_per_sec: 10
+  cancel_rate_limit_per_day: 400
+
+observability:
+  log_level: INFO
+  prometheus_port: 9108
+  otlp_endpoint: http://localhost:4317

@@ -1,0 +1,14 @@
+---
+description: C++ 内核约定
+globs: native/**/*.{h,hpp,cc,cpp,cxx}
+alwaysApply: false
+---
+
+# C++
+
+- 标准 C++20。公开头文件只放在 `native/include/quant_trade`。
+- 价格、数量、金额用定点整数，禁止 `double` / `float` 入账。
+- 内核线程单线程处理事件。IO 与柜台回调不得直接改 Cache / 订单状态。
+- 热路径避免堆分配、锁和日志格式化。Python/GIL 不得进入内核循环。
+- 异常不要穿过内核回调；边界处转成错误码或故障状态。
+- 与 Python 的接点只经过 `native/bindings/python` 的 pybind11 模块。

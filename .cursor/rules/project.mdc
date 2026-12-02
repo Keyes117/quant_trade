@@ -1,0 +1,17 @@
+---
+description: quant_trade 全局架构与协作约定
+alwaysApply: true
+---
+
+# 项目约定
+
+本仓库是结构化量化交易系统，不是策略 demo。改代码前阅读 `AGENTS.md` 与 `docs/architecture/02-target-architecture.md`。
+
+- 回测、仿真、实盘必须共用同一套 **C++ 内核**，只替换时钟、数据和执行适配器。
+- 热路径（事件循环、账本、风控、OMS、撮合）写在 `native/`。Python 只做策略、投研、配置和适配器原型。
+- 新模块必须落在已有边界内：`core` / `data` / `research` / `strategy` / `portfolio` / `risk` / `execution` / `backtest` / `live` / `observability` / `ops`。
+- 策略只发意图，不直接打券商 SDK；订单必须经过 `RiskEngine`。
+- 默认 `paper` 模式。没有用户明确要求时，不打通真实下单。
+- 密钥、账户、token 只放环境变量或本地 `.env`，不进 git。
+- 金额与价格用 `Decimal` 或定点数，不用 float 做账本。
+- 先补测试再扩展功能。改变订单/持仓/资金语义时必须有单测。
